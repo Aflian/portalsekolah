@@ -1,0 +1,98 @@
+<!-- Kolom Kanan: Kartu Peserta Ujian & Pengumuman Hasil -->
+<div class="space-y-6">
+
+    <!-- Kartu Peserta Ujian Seleksi Mandiri -->
+    <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200">
+        <div class="bg-muh-green p-4 text-white flex items-center justify-between border-b-2 border-muh-gold">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-sun text-muh-gold"></i>
+                <span class="text-xs font-bold uppercase tracking-wider">Kartu Ujian Seleksi</span>
+            </div>
+            <span class="text-[11px] bg-white/15 px-2 py-0.5 rounded">TA 2026/2027</span>
+        </div>
+        <div class="p-5 space-y-4">
+            <div class="flex items-center gap-3.5">
+                <div class="w-16 h-20 rounded-xl bg-slate-100 border border-slate-300 flex flex-col items-center justify-center text-slate-400 shrink-0">
+                    <i class="fa-solid fa-user-tie text-2xl text-muh-green"></i>
+                    <span class="text-[9px] mt-1 font-semibold">FOTO 3x4</span>
+                </div>
+                <div>
+                    <div class="text-xs text-slate-500">Nomor Peserta Ujian:</div>
+                    <div class="font-display font-extrabold text-base text-muh-dark">26-SMPM-0042</div>
+                    <div class="text-xs font-bold text-slate-800 mt-1">Ahmad Zaky Al-Fatih</div>
+                    <div class="text-[11px] text-slate-500">Ruang Ujian: Lab Komputer 1</div>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 text-xs space-y-1.5">
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Jadwal Tes:</span>
+                    <span class="font-bold text-slate-800">Sabtu, 14 Feb 2027</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Waktu:</span>
+                    <span class="font-bold text-slate-800">08.00 - 11.00 WIB</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Materi:</span>
+                    <span class="font-bold text-slate-800">TPA & Tes Tahfidz</span>
+                </div>
+            </div>
+
+            <button onclick="showToast('Mengunduh Kartu Peserta Ujian (PDF)...')" class="w-full py-2.5 rounded-xl bg-muh-gold hover:bg-muh-amber text-muh-dark font-bold text-xs shadow-sm transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-print"></i> Cetak Kartu Peserta (PDF)
+            </button>
+        </div>
+    </div>
+
+    <!-- Box Pengumuman Hasil Seleksi -->
+    <div class="bg-gradient-to-br from-muh-dark to-muh-green text-white rounded-2xl p-6 shadow-md border border-muh-gold/30">
+        <div class="flex items-center gap-2 text-muh-gold text-xs font-bold uppercase tracking-wider mb-2">
+            <i class="fa-solid fa-award"></i> Hasil Seleksi Mandiri
+        </div>
+        <h4 class="font-bold text-base mb-2">Simulasi Pengumuman Kelulusan</h4>
+        <p class="text-xs text-slate-200 leading-relaxed mb-4">
+            Setelah mengikuti tes seleksi mandiri dan wawancara orang tua, hasil kelulusan dapat dilihat langsung di sini.
+        </p>
+        <button onclick="openKelulusanModal('PPDB-2026-0042')" class="w-full py-2.5 rounded-xl bg-white text-muh-dark hover:bg-muh-gold font-bold text-xs transition">
+            Lihat Status Kelulusan Saya
+        </button>
+    </div>
+
+    <!-- Cetak Bukti Pendaftaran & Surat Pernyataan Wali Murid (PDF) -->
+    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+        <div class="flex items-center justify-between">
+            <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                <i class="fa-solid fa-file-pdf text-rose-600"></i> Dokumen Resmi & Cetak PDF
+            </h4>
+            <span class="px-2 py-0.5 rounded bg-muh-light text-muh-green text-[10px] font-bold">QR Validated</span>
+        </div>
+        <p class="text-xs text-slate-500 leading-relaxed">
+            Unduh dan cetak bukti pendaftaran resmi beserta surat pernyataan wali murid yang dilengkapi QR Code validasi panitia.
+        </p>
+        <div class="space-y-2 pt-1">
+            <button onclick="openDocumentPrintModal('bukti')" class="w-full py-2.5 px-3.5 rounded-xl bg-muh-green hover:bg-muh-dark text-white font-bold text-xs transition flex items-center justify-between">
+                <span><i class="fa-solid fa-qrcode mr-1.5 text-muh-gold"></i> Cetak Bukti Pendaftaran (PDF)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </button>
+            <button onclick="openDocumentPrintModal('pernyataan')" class="w-full py-2.5 px-3.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-800 font-bold text-xs transition flex items-center justify-between">
+                <span><i class="fa-solid fa-file-signature mr-1.5 text-muh-green"></i> Surat Pernyataan Wali Murid</span>
+                <i class="fa-solid fa-download text-[10px]"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Notifikasi & Log Pesan Panitia PPDB -->
+    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+            <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                <i class="fa-solid fa-bell text-amber-500"></i> Kotak Pesan Panitia
+            </h4>
+            <span id="siswa-inbox-badge" class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">2 Pesan</span>
+        </div>
+        <div id="siswa-inbox-list" class="space-y-2.5 max-h-64 overflow-y-auto pr-1 text-xs">
+            <!-- Rendered via JS -->
+        </div>
+    </div>
+
+</div>

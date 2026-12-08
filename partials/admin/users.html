@@ -1,0 +1,40 @@
+<!-- SUB-TAB 1B: MANAJEMEN USER (PESERTA) -->
+<div id="admin-section-users" class="hidden space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+                <h3 class="font-bold text-slate-900 text-base">Daftar Akun User / Calon Peserta Didik</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Kelola akun login calon siswa, aktivasi akun, tambah user manual, atau reset kata sandi.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="relative w-full sm:w-56">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 text-xs">
+                        <i class="fa-solid fa-search"></i>
+                    </span>
+                    <input type="text" id="search-user-peserta" onkeyup="renderAdminUsersTable()" placeholder="Cari nama, NISN, WA..." class="w-full pl-8 pr-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none">
+                </div>
+                <button onclick="openAddUserModal()" class="px-4 py-2 rounded-xl bg-muh-green hover:bg-muh-dark text-white font-bold text-xs shadow-sm transition shrink-0">
+                    <i class="fa-solid fa-user-plus mr-1.5"></i> Tambah User Peserta
+                </button>
+            </div>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                        <th class="py-3.5 px-4">Nama Peserta & Email</th>
+                        <th class="py-3.5 px-4">NISN (Username)</th>
+                        <th class="py-3.5 px-4">No. WhatsApp</th>
+                        <th class="py-3.5 px-4">Login Terakhir</th>
+                        <th class="py-3.5 px-4">Status Akun</th>
+                        <th class="py-3.5 px-4 text-right">Aksi Akun</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-users-table-body" class="divide-y divide-slate-100 text-xs">
+                    <!-- Rendered via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

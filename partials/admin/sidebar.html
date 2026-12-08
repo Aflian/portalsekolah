@@ -1,0 +1,70 @@
+<!-- Filament-Style Sidebar -->
+<aside class="w-full lg:w-64 bg-white border-b lg:border-b-0 lg:border-r border-slate-200 shrink-0 flex flex-col justify-between">
+    <div>
+        <!-- Brand -->
+        <div class="h-16 px-5 flex items-center gap-3 border-b border-slate-100">
+            <div class="w-9 h-9 rounded-xl bg-muh-green text-muh-gold flex items-center justify-center font-bold shadow-sm">
+                <i class="fa-solid fa-sun"></i>
+            </div>
+            <div>
+                <div class="font-display font-extrabold text-sm text-slate-900">SMPM Admin</div>
+                <div class="text-[11px] text-muh-green font-semibold">Filament Panel v3</div>
+            </div>
+        </div>
+
+        <!-- Sidebar Menu -->
+        <nav class="p-3 space-y-1">
+            <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Manajemen PPDB</div>
+            <button onclick="switchAdminSubTab('pendaftar')" id="admin-nav-pendaftar" class="admin-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold bg-muh-light text-muh-green transition">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-users-rectangle w-4"></i> Data Pendaftar</span>
+                <span class="px-2 py-0.5 rounded-md bg-muh-green text-white text-[10px]">112</span>
+            </button>
+            <button onclick="switchAdminSubTab('laporan')" id="admin-nav-laporan" class="admin-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50 transition">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-chart-pie w-4"></i> Laporan & Grafik PPDB</span>
+            </button>
+            <button onclick="switchAdminSubTab('gelombang')" id="admin-nav-gelombang" class="admin-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50 transition">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-calendar-check w-4"></i> Gelombang PPDB</span>
+                <span id="admin-gelombang-status-badge" class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 text-[10px]">Aktif</span>
+            </button>
+            <button onclick="switchAdminSubTab('users')" id="admin-nav-users" class="admin-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50 transition">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-user-gear w-4"></i> Manajemen User (Peserta)</span>
+                <span id="admin-users-count-badge" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px]">4</span>
+            </button>
+            <button onclick="switchAdminSubTab('pembayaran')" id="admin-nav-pembayaran" class="admin-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50 transition">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-credit-card w-4"></i> Metode Pembayaran</span>
+                <span id="admin-payment-count-badge" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px]">3</span>
+            </button>
+            <div class="px-3 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Konten Website</div>
+            <button onclick="switchAdminSubTab('cms')" id="admin-nav-cms" class="admin-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50 transition">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-newspaper w-4"></i> Berita & Artikel CMS</span>
+                <span id="admin-cms-count-badge" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px]">3</span>
+            </button>
+            <button onclick="switchAdminSubTab('galeri-cms')" id="admin-nav-galeri-cms" class="admin-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50 transition">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-images w-4"></i> Galeri & Direktori GTK</span>
+            </button>
+            <button onclick="switchAdminSubTab('landing')" id="admin-nav-landing" class="admin-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50 transition">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-panorama w-4"></i> Setting Landing Page</span>
+            </button>
+            <div class="px-3 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Pengaturan Sistem</div>
+            <button onclick="switchAdminSubTab('profil-admin')" id="admin-nav-profil-admin" class="admin-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50 transition">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-user-shield w-4"></i> Update Data Admin</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Admin Profile Footer -->
+    <div class="p-4 border-t border-slate-100 hidden lg:block">
+        <div onclick="switchAdminSubTab('profil-admin')" class="flex items-center justify-between gap-2 p-2 -m-2 rounded-xl hover:bg-slate-50 cursor-pointer transition group" title="Klik untuk edit data admin">
+            <div class="flex items-center gap-3 overflow-hidden">
+                <div id="sidebar-admin-initials" class="w-9 h-9 rounded-full bg-muh-dark text-muh-gold flex items-center justify-center text-xs font-bold shrink-0">
+                    RP
+                </div>
+                <div class="overflow-hidden">
+                    <div id="sidebar-admin-name" class="text-xs font-bold text-slate-900 truncate">Ust. Rizki Pratama, S.Kom</div>
+                    <div id="sidebar-admin-role" class="text-[11px] text-slate-500 truncate">Operator PPDB & CMS</div>
+                </div>
+            </div>
+            <i class="fa-solid fa-pen-to-square text-xs text-slate-400 group-hover:text-muh-green"></i>
+        </div>
+    </div>
+</aside>

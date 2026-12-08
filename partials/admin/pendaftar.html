@@ -1,0 +1,36 @@
+<!-- SUB-TAB 1: TABEL PENDAFTAR PPDB -->
+<div id="admin-section-pendaftar" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+    <!-- Table Toolbar & Filters -->
+    <div class="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+            <button onclick="filterPendaftar('ALL')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-muh-green text-white">Semua</button>
+            <button onclick="filterPendaftar('Menunggu Verifikasi')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Menunggu Verifikasi</button>
+            <button onclick="filterPendaftar('Lulus Seleksi')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Lulus Seleksi</button>
+        </div>
+        <div class="relative w-full sm:w-64">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 text-xs">
+                <i class="fa-solid fa-search"></i>
+            </span>
+            <input type="text" id="search-pendaftar" onkeyup="renderPendaftarTable()" placeholder="Cari nama atau NISN..." class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none">
+        </div>
+    </div>
+
+    <!-- Responsive Table -->
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <th class="py-3.5 px-4">No. Daftar & Nama Siswa</th>
+                    <th class="py-3.5 px-4">Jalur</th>
+                    <th class="py-3.5 px-4">Nilai TPA & Qur'an</th>
+                    <th class="py-3.5 px-4">Pembayaran</th>
+                    <th class="py-3.5 px-4">Status Seleksi</th>
+                    <th class="py-3.5 px-4 text-right">Aksi & WA</th>
+                </tr>
+            </thead>
+            <tbody id="pendaftar-table-body" class="divide-y divide-slate-100 text-xs">
+                <!-- Rendered via JS -->
+            </tbody>
+        </table>
+    </div>
+</div>

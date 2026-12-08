@@ -1,0 +1,48 @@
+<!-- SUB-TAB 1A: MANAJEMEN GELOMBANG PPDB -->
+<div id="admin-section-gelombang" class="hidden space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+                <h3 class="font-bold text-slate-900 text-base">Pengaturan Gelombang & Status Pendaftaran PPDB</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Jika <strong>tidak ada gelombang yang berstatus Aktif</strong>, maka fitur <strong>Login & Pendaftaran PPDB</strong> di portal publik otomatis dihapus/disembunyikan.</p>
+            </div>
+            <button onclick="openAddGelombangModal()" class="px-4 py-2 rounded-xl bg-muh-green hover:bg-muh-dark text-white font-bold text-xs shadow-sm transition self-start sm:self-center shrink-0">
+                <i class="fa-solid fa-plus mr-1.5"></i> Tambah Gelombang
+            </button>
+        </div>
+
+        <!-- Banner Status Portal Publik Real-time -->
+        <div id="gelombang-portal-alert" class="mx-5 mt-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-door-open"></i>
+                </div>
+                <div>
+                    <div class="font-bold text-emerald-900" id="gelombang-alert-title">Portal PPDB & Login Peserta: AKTIF</div>
+                    <div class="text-emerald-700 mt-0.5" id="gelombang-alert-desc">Gelombang aktif saat ini: <strong>Gelombang I (Reguler & Tahfidz)</strong>. Tombol Login & Daftar tampil di halaman depan.</div>
+                </div>
+            </div>
+            <button onclick="nonaktifkanSemuaGelombang()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px] transition shrink-0">
+                Tutup Semua Gelombang
+            </button>
+        </div>
+
+        <div class="overflow-x-auto mt-4">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-slate-50 border-y border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                        <th class="py-3.5 px-4">Nama Gelombang</th>
+                        <th class="py-3.5 px-4">Periode Pendaftaran</th>
+                        <th class="py-3.5 px-4">Kuota</th>
+                        <th class="py-3.5 px-4">Jadwal Tes Seleksi</th>
+                        <th class="py-3.5 px-4">Status</th>
+                        <th class="py-3.5 px-4 text-right">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-gelombang-table-body" class="divide-y divide-slate-100 text-xs">
+                    <!-- Rendered via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

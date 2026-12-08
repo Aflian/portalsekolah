@@ -1,0 +1,72 @@
+<!-- SUB-TAB 3A: MANAJEMEN GALERI KEGIATAN & DIREKTORI GTK -->
+<div id="admin-section-galeri-cms" class="hidden space-y-6">
+    <!-- 1. Kelola Galeri Foto & Video -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+            <div>
+                <h3 class="font-bold text-slate-900 text-base">Manajemen Galeri Foto & Video Kegiatan</h3>
+                <p class="text-xs text-slate-500">Tambah dokumentasi kegiatan belajar, wisuda tahfidz, HW, atau Tapak Suci ke Beranda.</p>
+            </div>
+        </div>
+
+        <form onsubmit="handleAddGalleryItem(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs bg-slate-50 p-4 rounded-xl border border-slate-200 mb-5">
+            <div>
+                <label class="block font-bold text-slate-700 mb-1">Judul Kegiatan</label>
+                <input type="text" id="gal-input-title" required placeholder="Contoh: Perkemahan HW Kampar" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-muh-green">
+            </div>
+            <div>
+                <label class="block font-bold text-slate-700 mb-1">Kategori</label>
+                <select id="gal-input-cat" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-muh-green">
+                    <option value="Tahfidz & Belajar">Tahfidz & Belajar</option>
+                    <option value="Hizbul Wathan">Hizbul Wathan</option>
+                    <option value="Tapak Suci">Tapak Suci</option>
+                </select>
+            </div>
+            <div>
+                <label class="block font-bold text-slate-700 mb-1">Jenis & URL Media</label>
+                <input type="text" id="gal-input-url" required placeholder="URL Gambar / YouTube" value="https://placehold.co/600x400/006837/FDB913?text=Kegiatan+SMPM" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-muh-green">
+            </div>
+            <div class="flex items-end">
+                <button type="submit" class="w-full py-2 px-4 rounded-xl bg-muh-green hover:bg-muh-dark text-white font-bold transition">
+                    + Tambah ke Galeri
+                </button>
+            </div>
+        </form>
+
+        <div id="admin-gallery-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <!-- Rendered via JS -->
+        </div>
+    </div>
+
+    <!-- 2. Kelola Direktori Guru & Tenaga Pendidik (GTK) -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="pb-4 mb-5 border-b border-slate-100">
+            <h3 class="font-bold text-slate-900 text-base">Direktori Guru & Tenaga Pendidik (GTK)</h3>
+            <p class="text-xs text-slate-500">Tambahkan profil pimpinan sekolah atau pembina tahfidz yang ditampilkan di halaman Beranda.</p>
+        </div>
+
+        <form onsubmit="handleAddGtkItem(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs bg-slate-50 p-4 rounded-xl border border-slate-200 mb-5">
+            <div>
+                <label class="block font-bold text-slate-700 mb-1">Nama Lengkap & Gelar</label>
+                <input type="text" id="gtk-input-name" required placeholder="Contoh: Ust. Fauzan, Lc." class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-muh-green">
+            </div>
+            <div>
+                <label class="block font-bold text-slate-700 mb-1">Jabatan / Bidang</label>
+                <input type="text" id="gtk-input-role" required placeholder="Koordinator Tahfidz" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-muh-green">
+            </div>
+            <div>
+                <label class="block font-bold text-slate-700 mb-1">Keterangan / NBM</label>
+                <input type="text" id="gtk-input-bio" required placeholder="Hafidz 30 Juz • Pembina AIK" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-muh-green">
+            </div>
+            <div class="flex items-end">
+                <button type="submit" class="w-full py-2 px-4 rounded-xl bg-muh-gold hover:bg-muh-amber text-muh-dark font-bold transition">
+                    + Tambah GTK
+                </button>
+            </div>
+        </form>
+
+        <div id="admin-gtk-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <!-- Rendered via JS -->
+        </div>
+    </div>
+</div>

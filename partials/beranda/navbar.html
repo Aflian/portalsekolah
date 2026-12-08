@@ -1,0 +1,34 @@
+<!-- Public Navbar -->
+<header class="bg-white/95 backdrop-blur-md sticky top-[88px] lg:top-[52px] z-40 border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+        <!-- Logo Sekolah -->
+        <div class="flex items-center gap-3">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-muh-green to-muh-dark flex items-center justify-center text-muh-gold shadow-md border-2 border-muh-gold/40">
+                <i class="fa-solid fa-sun text-xl sm:text-2xl"></i>
+            </div>
+            <div>
+                <div class="font-display font-extrabold text-muh-dark text-sm sm:text-lg leading-tight">SMP MUHAMMADIYAH</div>
+                <div class="text-xs sm:text-sm font-semibold text-muh-green">Bangkinang Kota • Kab. Kampar</div>
+            </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600">
+            <a href="#sejarah-ortom" class="hover:text-muh-green transition">Sejarah & Ortom</a>
+            <a href="#direktori-gtk" class="hover:text-muh-green transition">Guru & GTK</a>
+            <a href="#galeri-sekolah" class="hover:text-muh-green transition">Galeri</a>
+            <a href="#berita-cms" class="hover:text-muh-green transition">Berita</a>
+            <a href="#faq-ppdb" class="hover:text-muh-green transition">FAQ</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2.5">
+            <button onclick="openKelulusanModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-muh-green bg-muh-light hover:bg-muh-green/15 transition">
+                <i class="fa-solid fa-magnifying-glass"></i> Cek Kelulusan
+            </button>
+            <button id="nav-btn-daftar-ppdb" onclick="switchView('auth')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-muh-dark bg-muh-gold hover:bg-muh-amber shadow-sm transition">
+                <i class="fa-solid fa-user-plus"></i> Daftar PPDB
+            </button>
+        </div>
+    </div>
+</header>

@@ -1,0 +1,276 @@
+<!-- Kolom Kiri (2 Kolom): Biodata & Upload Dokumen -->
+<div class="lg:col-span-2 space-y-6">
+
+    <!-- Ringkasan & Form Lengkapi Data Diri Calon Siswa -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+            <div>
+                <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                    <i class="fa-solid fa-address-card text-muh-green"></i> Lengkapi Data Diri Calon Peserta Didik
+                </h3>
+                <p class="text-xs text-slate-500 mt-0.5">Pastikan seluruh data identitas siswa & orang tua sesuai dengan Kartu Keluarga (KK).</p>
+            </div>
+            <button type="button" id="btn-toggle-biodata-form" onclick="toggleBiodataForm()" class="self-start sm:self-center px-3 py-1.5 rounded-xl bg-muh-light hover:bg-muh-green hover:text-white text-muh-green text-xs font-bold transition">
+                <i class="fa-solid fa-pen-to-square mr-1"></i> <span id="text-toggle-biodata">Tutup Form</span>
+            </button>
+        </div>
+
+        <!-- Ringkasan Data Tersimpan -->
+        <div id="biodata-summary-box" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm bg-slate-50 p-4 rounded-xl border border-slate-100 mb-4">
+            <div>
+                <span class="text-slate-500 block text-[11px]">Nama Lengkap & NIK</span>
+                <span class="font-semibold text-slate-900" id="disp-nama-nik">Ahmad Zaky Al-Fatih (1401011405140002)</span>
+            </div>
+            <div>
+                <span class="text-slate-500 block text-[11px]">NISN & Jenis Kelamin</span>
+                <span class="font-semibold text-slate-900" id="disp-nisn-jk">0128492019 • Laki-laki</span>
+            </div>
+            <div>
+                <span class="text-slate-500 block text-[11px]">Tempat, Tanggal Lahir</span>
+                <span class="font-semibold text-slate-900" id="disp-ttl">Bangkinang, 14 Mei 2014</span>
+            </div>
+            <div>
+                <span class="text-slate-500 block text-[11px]">Asal Sekolah (SD/MI)</span>
+                <span class="font-semibold text-slate-900" id="disp-sekolah">SD Muhammadiyah 019 Bangkinang</span>
+            </div>
+            <div>
+                <span class="text-slate-500 block text-[11px]">Nama Orang Tua / Wali</span>
+                <span class="font-semibold text-slate-900" id="disp-ortu">H. Hendri Saputra, S.Pd & Hj. Nuraini</span>
+            </div>
+            <div>
+                <span class="text-slate-500 block text-[11px]">No. WhatsApp Wali</span>
+                <span class="font-semibold text-slate-900" id="disp-wa">0813-6543-9876</span>
+            </div>
+            <div class="sm:col-span-2">
+                <span class="text-slate-500 block text-[11px]">Alamat Domisili</span>
+                <span class="font-semibold text-slate-900" id="disp-alamat">Jl. Datuk Tabano, Kel. Bangkinang, Kec. Bangkinang Kota, Kab. Kampar</span>
+            </div>
+        </div>
+
+        <!-- Form Interaktif Lengkapi Data Diri -->
+        <form id="form-lengkapi-biodata" onsubmit="handleSaveBiodata(event)" class="space-y-4 pt-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-muh-green flex items-center gap-1.5">
+                <i class="fa-solid fa-user"></i> A. Identitas Calon Siswa
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Nama Lengkap (Sesuai Akta/Ijazah)</label>
+                    <input type="text" id="bio-nama" required value="Ahmad Zaky Al-Fatih" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">NIK Calon Siswa (16 Digit)</label>
+                    <input type="text" id="bio-nik" required value="1401011405140002" maxlength="16" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">NISN (10 Digit)</label>
+                    <input type="text" id="bio-nisn" required value="0128492019" maxlength="10" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Jenis Kelamin</label>
+                    <select id="bio-jk" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-muh-green outline-none">
+                        <option value="Laki-laki" selected>Laki-laki</option>
+                        <option value="Perempuan">Perempuan</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Tempat Lahir</label>
+                    <input type="text" id="bio-tempat-lahir" required value="Bangkinang" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Tanggal Lahir</label>
+                    <input type="date" id="bio-tgl-lahir" required value="2014-05-14" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block font-bold text-slate-700 mb-1">Asal Sekolah (SD / MI)</label>
+                    <input type="text" id="bio-sekolah" required value="SD Muhammadiyah 019 Bangkinang" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none">
+                </div>
+            </div>
+
+            <div class="text-xs font-bold uppercase tracking-wider text-muh-green flex items-center gap-1.5 pt-2 border-t border-slate-100">
+                <i class="fa-solid fa-people-roof"></i> B. Data Orang Tua / Wali & Alamat
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Nama Ayah Kandung</label>
+                    <input type="text" id="bio-ayah" required value="H. Hendri Saputra, S.Pd" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Nama Ibu Kandung</label>
+                    <input type="text" id="bio-ibu" required value="Hj. Nuraini" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Pekerjaan Orang Tua / Wali</label>
+                    <input type="text" id="bio-pekerjaan" required value="Guru / Pegawai Negeri Sipil" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">No. WhatsApp Aktif Orang Tua/Wali</label>
+                    <input type="tel" id="bio-wa" required value="0813-6543-9876" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block font-bold text-slate-700 mb-1">Alamat Lengkap Domisili</label>
+                    <textarea id="bio-alamat" rows="2" required class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none">Jl. Datuk Tabano, Kel. Bangkinang, Kec. Bangkinang Kota, Kab. Kampar</textarea>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-muh-green hover:bg-muh-dark text-white font-bold text-xs shadow-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    <span>Simpan & Perbarui Data Diri</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Manajemen Upload Dokumen -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <div class="flex items-center justify-between mb-4">
+            <div>
+                <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                    <i class="fa-solid fa-cloud-arrow-up text-muh-green"></i> Berkas Persyaratan PPDB
+                </h3>
+                <p class="text-xs text-slate-500 mt-0.5">Klik tombol unggah untuk memperbarui dokumen persyaratan.</p>
+            </div>
+        </div>
+
+        <div class="space-y-3">
+            <!-- Item 1 -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/50">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold text-slate-900">Kartu Keluarga (KK)</div>
+                        <div class="text-xs text-emerald-600 font-medium"><i class="fa-solid fa-check mr-1"></i>KK_AhmadZaky.pdf • Terverifikasi</div>
+                    </div>
+                </div>
+                <button onclick="simulateUpload(this, 'Kartu Keluarga')" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition self-start sm:self-center">
+                    Ganti File
+                </button>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/50">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                        <i class="fa-solid fa-file-image"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold text-slate-900">Akta Kelahiran</div>
+                        <div class="text-xs text-emerald-600 font-medium"><i class="fa-solid fa-check mr-1"></i>Akta_Kelahiran.jpg • Terverifikasi</div>
+                    </div>
+                </div>
+                <button onclick="simulateUpload(this, 'Akta Kelahiran')" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition self-start sm:self-center">
+                    Ganti File
+                </button>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/50">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold text-slate-900">Scan Rapor SD Kelas 5 & 6</div>
+                        <div class="text-xs text-emerald-600 font-medium"><i class="fa-solid fa-check mr-1"></i>Rapor_Semester.pdf • Terverifikasi</div>
+                    </div>
+                </div>
+                <button onclick="simulateUpload(this, 'Scan Rapor')" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition self-start sm:self-center">
+                    Ganti File
+                </button>
+            </div>
+
+            <!-- Item 4 (Opsional / Belum) -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-amber-200 bg-amber-50/40">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
+                        <i class="fa-solid fa-certificate"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold text-slate-900">Sertifikat Tahfidz / Piagam Prestasi</div>
+                        <div id="status-sertifikat" class="text-xs text-amber-700 font-medium"><i class="fa-solid fa-circle-exclamation mr-1"></i>Belum diunggah (Pendukung Jalur Tahfidz)</div>
+                    </div>
+                </div>
+                <button onclick="uploadSertifikat(this)" class="px-3.5 py-1.5 rounded-lg bg-muh-green hover:bg-muh-dark text-white text-xs font-bold transition self-start sm:self-center">
+                    <i class="fa-solid fa-upload mr-1"></i> Unggah PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PEMBAYARAN BIAYA PENDAFTARAN PPDB & UPLOAD BUKTI -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+            <div>
+                <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                    <i class="fa-solid fa-wallet text-muh-green"></i> Pembayaran Biaya Pendaftaran PPDB
+                </h3>
+                <p class="text-xs text-slate-500 mt-0.5">Biaya formulir & tes seleksi mandiri sebesar <strong class="text-slate-800">Rp 150.000</strong>.</p>
+            </div>
+            <span id="siswa-payment-badge" class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                <i class="fa-solid fa-clock mr-1"></i> Menunggu Pembayaran
+            </span>
+        </div>
+
+        <!-- Pilihan Metode Pembayaran (Dinamis dari Admin) -->
+        <div class="mb-5">
+            <label class="block text-xs font-bold text-slate-700 mb-2">1. Pilih Metode Pembayaran Tersedia:</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="siswa-payment-methods-list">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+
+        <!-- Detail Rekening / Instruksi Terpilih -->
+        <div id="selected-payment-detail" class="p-4 rounded-xl bg-muh-light/70 border border-muh-green/25 mb-5 text-xs">
+            <!-- Rendered via JS -->
+        </div>
+
+        <!-- Form Upload Bukti Pembayaran -->
+        <form onsubmit="handleStudentPaymentSubmit(event)" class="space-y-4 bg-slate-50 p-4 sm:p-5 rounded-xl border border-slate-200">
+            <div class="font-bold text-xs uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                <i class="fa-solid fa-receipt text-muh-green"></i> 2. Konfirmasi & Unggah Bukti Pembayaran
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Nama Pengirim / Pemilik Rekening</label>
+                    <input type="text" id="pay-sender-name" required value="H. Hendri Saputra" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none" placeholder="Nama pengirim transfer">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Nominal Transfer (Rp)</label>
+                    <input type="text" id="pay-amount" required value="Rp 150.000" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none font-bold text-muh-dark">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Unggah Foto Struk / Screenshot Bukti Transfer (JPG/PNG/PDF)</label>
+                <label for="pay-receipt-file" class="flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-slate-300 hover:border-muh-green rounded-xl bg-white cursor-pointer transition group">
+                    <div id="pay-upload-placeholder" class="text-center">
+                        <i class="fa-solid fa-cloud-arrow-up text-2xl text-slate-400 group-hover:text-muh-green mb-1.5"></i>
+                        <div class="text-xs font-semibold text-slate-700">Klik untuk memilih file bukti pembayaran</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">Maksimal ukuran file 5MB (JPG, PNG, PDF)</div>
+                    </div>
+                    <div id="pay-upload-preview" class="hidden w-full flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 overflow-hidden">
+                            <img id="pay-preview-img" src="" alt="Preview Bukti" class="w-12 h-12 rounded-lg object-cover border border-slate-200 shrink-0">
+                            <div class="truncate">
+                                <div id="pay-preview-filename" class="text-xs font-bold text-slate-900 truncate">bukti_transfer.jpg</div>
+                                <div class="text-[11px] text-emerald-600 font-semibold"><i class="fa-solid fa-circle-check mr-1"></i>Siap dikirim ke Panitia PPDB</div>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-muh-green shrink-0">Ganti</span>
+                    </div>
+                    <input id="pay-receipt-file" type="file" accept="image/*,.pdf" class="hidden" onchange="previewPaymentReceipt(this)">
+                </label>
+            </div>
+
+            <button type="submit" id="btn-submit-payment" class="w-full py-2.5 rounded-xl bg-muh-green hover:bg-muh-dark text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Kirim Bukti Pembayaran</span>
+            </button>
+        </form>
+    </div>
+</div>

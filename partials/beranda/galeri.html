@@ -1,0 +1,22 @@
+<!-- Galeri Foto & Video Kegiatan Sekolah -->
+<section id="galeri-sekolah" class="bg-slate-100/80 border-y border-slate-200 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-muh-green bg-white px-3 py-1 rounded-full border border-muh-green/20">Dokumentasi Kegiatan</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Galeri Foto & Video Sekolah</h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">Dokumentasi kegiatan belajar, wisuda tahfidz, perkemahan Hizbul Wathan, dan kejuaraan Tapak Suci.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5" id="public-gallery-filters">
+                <button onclick="filterPublicGallery('Semua')" class="gal-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-muh-green text-white shadow-sm">Semua</button>
+                <button onclick="filterPublicGallery('Tahfidz & Belajar')" class="gal-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-muh-green">Tahfidz & Belajar</button>
+                <button onclick="filterPublicGallery('Hizbul Wathan')" class="gal-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-muh-green">Hizbul Wathan</button>
+                <button onclick="filterPublicGallery('Tapak Suci')" class="gal-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-muh-green">Tapak Suci</button>
+            </div>
+        </div>
+
+        <div id="public-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Rendered via JS -->
+        </div>
+    </div>
+</section>

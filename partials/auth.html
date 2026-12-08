@@ -1,0 +1,173 @@
+<!-- ===================================================================== -->
+<!-- VIEW 2: HALAMAN LOGIN & REGISTRASI AKUN PPDB (SPLIT SCREEN 50:50)     -->
+<!-- ===================================================================== -->
+<div id="view-auth" class="view-section hidden fade-in">
+    <div class="min-h-[calc(100vh-52px)] grid grid-cols-1 lg:grid-cols-2">
+
+        <!-- Left Panel: Informasi Alur & Syarat Berkas (Muhammadiyah Green) -->
+        <div class="muh-pattern text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between relative overflow-hidden">
+            <div class="relative z-10">
+                <button onclick="switchView('beranda')" class="inline-flex items-center gap-2 text-xs font-semibold text-muh-gold hover:underline mb-8">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda Portal
+                </button>
+
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-white/10 border border-muh-gold/50 flex items-center justify-center text-muh-gold text-2xl">
+                        <i class="fa-solid fa-sun"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-extrabold text-xl sm:text-2xl">Portal PPDB Online</h2>
+                        <p class="text-xs sm:text-sm text-muh-gold">SMP Muhammadiyah Bangkinang Kota</p>
+                    </div>
+                </div>
+
+                <p class="text-sm text-slate-100 leading-relaxed mb-8">
+                    Silakan masuk menggunakan akun calon peserta didik atau buat akun baru untuk memulai pendaftaran Tahun Ajaran 2026/2027.
+                </p>
+
+                <!-- Syarat Berkas -->
+                <div class="bg-muh-dark/60 backdrop-blur-sm border border-white/15 rounded-2xl p-6 space-y-4">
+                    <h3 class="font-bold text-sm uppercase tracking-wider text-muh-gold flex items-center gap-2">
+                        <i class="fa-solid fa-folder-open"></i> Persyaratan Berkas Digital (PDF/JPG)
+                    </h3>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-slate-100">
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-check-circle text-muh-gold"></i>
+                            <span>Scan Kartu Keluarga (KK) Asli</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-check-circle text-muh-gold"></i>
+                            <span>Scan Akta Kelahiran Calon Siswa</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-check-circle text-muh-gold"></i>
+                            <span>Scan Rapor SD/MI Kelas 5 (Semester 1 & 2) & Kelas 6</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-check-circle text-muh-gold"></i>
+                            <span>Pas Foto Formal Latar Merah/Biru (3x4)</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-check-circle text-muh-gold"></i>
+                            <span>Sertifikat Tahfidz / Prestasi (Khusus Jalur Prestasi)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Schedule Info -->
+            <div class="relative z-10 mt-8 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
+                <div>
+                    <span class="text-muh-gold font-bold block">Jadwal Tes Seleksi Mandiri:</span>
+                    <span class="text-slate-200">Setiap Sabtu • Kampus SMPM Bangkinang Kota</span>
+                </div>
+                <span class="px-3 py-1.5 rounded-lg bg-white/10 text-white font-medium self-start">
+                    Bantuan WA: 0812-7654-3210
+                </span>
+            </div>
+        </div>
+
+        <!-- Right Panel: Form Login & Registrasi -->
+        <div class="bg-white p-6 sm:p-12 lg:p-16 flex items-center justify-center">
+            <div class="w-full max-w-md">
+                <!-- Toggle Tab Login / Register -->
+                <div class="grid grid-cols-2 p-1.5 bg-slate-100 rounded-xl mb-8 border border-slate-200">
+                    <button onclick="toggleAuthForm('login')" id="btn-auth-login" class="py-2.5 text-xs sm:text-sm font-bold rounded-lg bg-white text-muh-green shadow-sm transition">
+                        Masuk Akun (Login)
+                    </button>
+                    <button onclick="toggleAuthForm('register')" id="btn-auth-register" class="py-2.5 text-xs sm:text-sm font-semibold rounded-lg text-slate-500 hover:text-slate-800 transition">
+                        Buat Akun Baru
+                    </button>
+                </div>
+
+                <!-- FORM LOGIN -->
+                <form id="form-login" onsubmit="handleAuthSubmit(event, 'login')" class="space-y-5">
+                    <div>
+                        <h3 class="text-xl font-extrabold text-slate-900">Selamat Datang Kembali</h3>
+                        <p class="text-xs text-slate-500 mt-1">Masukkan NISN atau Email yang telah didaftarkan.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">NISN / Email Terdaftar</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                <i class="fa-solid fa-id-card"></i>
+                            </span>
+                            <input type="text" value="0128492019" required class="w-full pl-10 pr-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green focus:border-muh-green outline-none" placeholder="Contoh: 0128492019">
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5">
+                            <label class="block text-xs font-bold text-slate-700">Kata Sandi</label>
+                            <a href="javascript:void(0)" onclick="showToast('Link reset kata sandi dikirim ke WhatsApp terdaftar.')" class="text-xs font-semibold text-muh-green hover:underline">Lupa Sandi?</a>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                <i class="fa-solid fa-lock"></i>
+                            </span>
+                            <input type="password" value="••••••••" required class="w-full pl-10 pr-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green focus:border-muh-green outline-none" placeholder="Masukkan kata sandi">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-xl bg-muh-green hover:bg-muh-dark text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                        <span>Masuk ke Dashboard Pendaftar</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <div class="p-3.5 rounded-xl bg-muh-goldLight border border-muh-gold/40 text-xs text-slate-700 flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-info text-amber-600 mt-0.5"></i>
+                        <span><strong>Mode Simulasi:</strong> Klik tombol Masuk di atas untuk langsung melihat Dashboard Calon Siswa (Ahmad Zaky Al-Fatih).</span>
+                    </div>
+                </form>
+
+                <!-- FORM REGISTER -->
+                <form id="form-register" onsubmit="handleAuthSubmit(event, 'register')" class="space-y-4 hidden">
+                    <div>
+                        <h3 class="text-xl font-extrabold text-slate-900">Registrasi Akun PPDB</h3>
+                        <p class="text-xs text-slate-500 mt-1">Isi data awal calon peserta didik baru dengan benar.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Calon Siswa (Sesuai Ijazah/Akta)</label>
+                        <input type="text" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none" placeholder="Contoh: Siti Aisyah Humaira">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">NISN (10 Digit)</label>
+                            <input type="text" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none" placeholder="012xxxxxxx">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Jalur Pendaftaran</label>
+                            <select class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none bg-white">
+                                <option>Jalur Reguler</option>
+                                <option>Jalur Tahfidz Al-Qur'an</option>
+                                <option>Jalur Prestasi Akademik/Non-Akademik</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Asal Sekolah (SD / MI)</label>
+                        <input type="text" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none" placeholder="Contoh: SD Muhammadiyah 019 Bangkinang">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp Aktif Orang Tua/Wali</label>
+                        <input type="tel" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none" placeholder="0812xxxxxxxx">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Buat Kata Sandi</label>
+                        <input type="password" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none" placeholder="Minimal 6 karakter">
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-xl bg-muh-gold hover:bg-muh-amber text-muh-dark font-bold text-sm shadow-md transition">
+                        Daftarkan Akun Sekarang
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

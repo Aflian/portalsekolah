@@ -1,0 +1,32 @@
+<!-- SUB-TAB 2: MANAJEMEN METODE PEMBAYARAN (ADMIN FILAMENT) -->
+<div id="admin-section-pembayaran" class="hidden space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+                <h3 class="font-bold text-slate-900 text-base">Daftar Rekening & Metode Pembayaran PPDB</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Metode yang berstatus <strong>Aktif</strong> akan otomatis tampil pada halaman pembayaran Calon Siswa.</p>
+            </div>
+            <button onclick="openAddPaymentModal()" class="px-4 py-2 rounded-xl bg-muh-green hover:bg-muh-dark text-white font-bold text-xs shadow-sm transition self-start sm:self-center">
+                <i class="fa-solid fa-plus mr-1.5"></i> Tambah Metode Pembayaran
+            </button>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                        <th class="py-3.5 px-4">Bank / Metode</th>
+                        <th class="py-3.5 px-4">Nomor Rekening / Kode</th>
+                        <th class="py-3.5 px-4">Atas Nama</th>
+                        <th class="py-3.5 px-4">Jenis</th>
+                        <th class="py-3.5 px-4">Status</th>
+                        <th class="py-3.5 px-4 text-right">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-payment-methods-table" class="divide-y divide-slate-100 text-xs">
+                    <!-- Rendered via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

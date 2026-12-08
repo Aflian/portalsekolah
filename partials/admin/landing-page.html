@@ -1,0 +1,121 @@
+<!-- SUB-TAB 3B: SETTING LANDING PAGE (PORTAL BERANDA) -->
+<div id="admin-section-landing" class="hidden space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-100">
+            <div>
+                <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                    <i class="fa-solid fa-panorama text-muh-green"></i> Pengaturan Tampilan Landing Page (Beranda)
+                </h3>
+                <p class="text-xs text-slate-500 mt-0.5">Sesuaikan judul utama hero, gambar latar belakang, statistik sekolah, serta informasi kontak pada halaman depan.</p>
+            </div>
+            <button type="button" onclick="switchView('beranda')" class="px-3.5 py-2 rounded-xl bg-muh-light hover:bg-muh-green hover:text-white text-muh-green font-bold text-xs transition self-start sm:self-center">
+                <i class="fa-solid fa-eye mr-1.5"></i> Lihat Hasil di Beranda
+            </button>
+        </div>
+
+        <form onsubmit="handleSaveLandingPage(event)" class="space-y-6 text-xs">
+            <!-- Bagian 1: Hero Banner & Background -->
+            <div class="space-y-4">
+                <div class="font-bold uppercase tracking-wider text-muh-green flex items-center gap-1.5">
+                    <i class="fa-solid fa-image"></i> 1. Hero Banner & Gambar Latar Belakang
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+                    <!-- Preview Gambar Hero -->
+                    <div class="space-y-2">
+                        <label class="block font-bold text-slate-700">Pratinjau Background Hero</label>
+                        <div class="relative h-36 rounded-xl overflow-hidden border border-slate-300 bg-slate-900">
+                            <img id="lp-preview-hero-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfLKyIR47IINbb0yK44_LB8xqfk0otoXd-H-wmt-VyDfB3QZI3E13E1OVp&s=10" alt="Preview Hero" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent p-3 flex items-end">
+                                <span class="text-[11px] font-bold text-muh-gold">Banner Utama Portal</span>
+                            </div>
+                        </div>
+                        <label for="lp-hero-file" class="w-full py-2 px-3 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-center cursor-pointer block transition">
+                            <i class="fa-solid fa-upload mr-1 text-muh-green"></i> Unggah Foto Background Baru
+                        </label>
+                        <input type="file" id="lp-hero-file" accept="image/*" class="hidden" onchange="previewLandingHeroFile(this)">
+                    </div>
+
+                    <!-- Input Teks & URL Hero -->
+                    <div class="lg:col-span-2 space-y-3.5">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Link / URL Gambar Background Hero</label>
+                            <input type="text" id="lp-hero-url" oninput="document.getElementById('lp-preview-hero-img').src = this.value" value="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfLKyIR47IINbb0yK44_LB8xqfk0otoXd-H-wmt-VyDfB3QZI3E13E1OVp&s=10" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none font-mono text-[11px]">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">Judul Utama Hero (Putih)</label>
+                                <input type="text" id="lp-hero-title-prefix" required value="Mencetak Generasi" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">Teks Sorotan Emas (Muhammadiyah Gold)</label>
+                                <input type="text" id="lp-hero-title-gold" required value="Qur'ani, Cerdas," class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none text-amber-700 font-bold">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Lanjutan Judul Hero</label>
+                            <input type="text" id="lp-hero-title-suffix" required value="dan Berakhlak Mulia" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Deskripsi Sub-Judul Hero</label>
+                            <textarea id="lp-hero-desc" rows="2" required class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none">Selamat datang di Portal Resmi Penerimaan Peserta Didik Baru (PPDB) SMP Muhammadiyah Bangkinang Kota. Wujudkan pendidikan terbaik di jantung Kota Bangkinang dengan kurikulum terpadu dan pembinaan karakter Islami.</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian 2: Statistik Sekolah -->
+            <div class="pt-4 border-t border-slate-100 space-y-3.5">
+                <div class="font-bold uppercase tracking-wider text-muh-green flex items-center gap-1.5">
+                    <i class="fa-solid fa-chart-simple"></i> 2. Angka Statistik Sekolah
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Peserta Didik Aktif</label>
+                        <input type="text" id="lp-stat-siswa" required value="640+" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none font-bold">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Guru & Tenaga Pendidik</label>
+                        <input type="text" id="lp-stat-guru" required value="48" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none font-bold">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Prestasi Kampar & Riau</label>
+                        <input type="text" id="lp-stat-prestasi" required value="125+" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none font-bold">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Target Kelas Tahfidz</label>
+                        <input type="text" id="lp-stat-tahfidz" required value="5 Juz" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none font-bold">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian 3: Informasi Sekretariat & Kontak Footer -->
+            <div class="pt-4 border-t border-slate-100 space-y-3.5">
+                <div class="font-bold uppercase tracking-wider text-muh-green flex items-center gap-1.5">
+                    <i class="fa-solid fa-address-book"></i> 3. Kontak Sekretariat & Footer Portal
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Alamat Lengkap Sekolah</label>
+                        <input type="text" id="lp-footer-alamat" required value="Jl. Prof. M. Yamin SH, Bangkinang Kota, Kab. Kampar, Riau 28411" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Email Resmi PPDB</label>
+                        <input type="email" id="lp-footer-email" required value="ppdb@smpmbangkinangkota.sch.id" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Kontak WhatsApp Panitia</label>
+                        <input type="text" id="lp-footer-wa" required value="0812-7654-3210 (Panitia PPDB)" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-muh-green outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-muh-green hover:bg-muh-dark text-white font-bold text-xs shadow-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    <span>Simpan & Terapkan ke Landing Page</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
